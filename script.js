@@ -47,12 +47,14 @@
   ];
   var range = document.getElementById("spectrumRange");
   var panel = document.getElementById("spectrumPanel");
-  function renderSpectrum() {
-    var item = spectrumData[Number(range.value)];
-    panel.innerHTML = "<strong>" + item.title + "：</strong>" + item.body;
+  if (range && panel) {
+    var renderSpectrum = function () {
+      var item = spectrumData[Number(range.value)];
+      panel.innerHTML = "<strong>" + item.title + "：</strong>" + item.body;
+    };
+    range.addEventListener("input", renderSpectrum);
+    renderSpectrum();
   }
-  range.addEventListener("input", renderSpectrum);
-  renderSpectrum();
 
   /* 现代理解：手风琴卡片 */
   document.querySelectorAll(".persp").forEach(function (card) {
@@ -90,7 +92,7 @@
   var scoreEl = document.getElementById("quizScore");
   var answered = 0, correct = 0;
 
-  quizData.forEach(function (item, idx) {
+  if (quizEl) quizData.forEach(function (item, idx) {
     var wrap = document.createElement("div");
     wrap.className = "quiz-item";
     var quote = document.createElement("blockquote");
