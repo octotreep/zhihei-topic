@@ -12,10 +12,14 @@
   document.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* 明暗主题（墨 / 纸） */
+  /* 明暗主题（墨 / 纸）：默认暗黑主题，仅当用户曾手动切换为浅色时才用浅色 */
   var themeBtn = document.getElementById("themeBtn");
   try {
-    if (localStorage.getItem("zhihei-theme") === "dark") document.body.classList.add("dark");
+    if (localStorage.getItem("zhihei-theme") === "light") {
+      document.body.classList.remove("dark");
+    } else {
+      document.body.classList.add("dark");
+    }
   } catch (e) { /* 忽略隐私模式下的存储异常 */ }
   themeBtn.addEventListener("click", function () {
     var dark = document.body.classList.toggle("dark");
